@@ -55,6 +55,7 @@ This README stays short on purpose. One place to update, one place to look.
    `../plugins/xlua/scripts/custom_device_GTX327/3D/GTX327.obj` and
    `../plugins/xlua/scripts/custom_device_GTX327/3D/GTX327_screen.obj`.
    Set lighting to Inside and shadow mode to Interior Only.
+   Tick **clickable** for `GTX327.obj`; the click regions are then ready.
 3. In `gtx327_config.ini`, check `[Power]`: the bus that feeds it, and whether it waits for the
    avionics master.
 4. Go fly.
@@ -79,8 +80,8 @@ need something it does not do, please open an [Issue](../../issues).
 
 - Drawn live with X-Plane's Panel Graphics through XLua 2, on a grid of 200 x 33 LCD dots.
 - The characters were matched dot for dot to the screens in Garmin's manuals.
-- X-Plane only clicks the cockpit object, so the 3D keys are clicked by a ray test of our own
-  (`gtx327_pick.lua`), shared with the G5 and GI 275 packages.
+- With **clickable** ticked, X-Plane clicks the 3D keys itself. Without it, a ray test of our own
+  (`gtx327_pick.lua`) clicks them, and it steps aside when the box is ticked, so nothing fires twice.
 - The GTX 327 takes over X-Plane's `sim/transponder/*` commands and its transponder code and mode.
 - The key legends glow warm white, from the same dimmer and ambient light as the screen.
 
@@ -102,7 +103,7 @@ GTX327_Manual.pdf            the manual
 docs/gallery/                the pictures above
 ```
 
-Version 18 (`Log.txt` shows `[GTX327] OK version 18`).
+Version 19 (`Log.txt` shows `[GTX327] OK version 19`).
 
 ## Credits
 
