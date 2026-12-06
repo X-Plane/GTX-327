@@ -23,7 +23,7 @@ require("XPLMPlanes")
 require("XPLMProcessing")
 require("XPLMUtilities")
 
-local BASELINE_VERSION = 18
+local BASELINE_VERSION = 19
 local RASTER_PIPELINE_REVISION = 13
 
 local POWER_OFF = 0
@@ -3296,8 +3296,8 @@ local function start()
     end
     s_raster = raster_or_error
 
-    -- Mouse clicks on the 3D unit. X-Plane only clicks manipulators in the
-    -- aircraft's own cockpit object, so gtx327_pick.lua picks GTX327.obj itself.
+    -- Mouse clicks on the 3D unit. X-Plane clicks GTX327.obj itself when its
+    -- slot is ticked clickable in Plane Maker; otherwise gtx327_pick.lua picks it.
     local pick_error = nil
     s_pick, pick_error = load_module("gtx327_pick.lua")
     if s_pick ~= nil then

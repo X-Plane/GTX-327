@@ -3,19 +3,21 @@ GTX 327 plugin-side click picking ("compatibility mode"), a general module
 shared with other xLua instruments. The native-click marker counts only on
 ATTR_manip_* lines.
 
-X-Plane only picks OBJ manipulators from the aircraft's ONE cockpit object
-(OBJ8 spec: "Only triangles in the cockpit object can be in the manipulation
-plane"). GTX327.obj is attached as an ordinary object so that any aircraft can
-take it without giving up its own cockpit object; its manipulators are
-therefore ignored by X-Plane, and this module emulates them:
+GTX327.obj is attached as an ordinary object so that any aircraft can take it
+without giving up its own cockpit object. X-Plane 12.4.4 picks the
+manipulators of an ordinary object when its slot is ticked "clickable" in
+Plane Maker (_obj_flags bit 14 = 16384; measured 2026-12-06, not in the OBJ8
+spec, which still says only the cockpit object can be clicked). This module is
+the fallback for a slot that is not ticked (it too needs X-Plane 12.4.4); it
+emulates the manipulators:
 
   * GTX327.obj is read at start-up: every ATTR_manip_* batch (type, cursor,
     commands, triangles with the static part of their animation).
   * The .acf is read for the slot(s) that attach GTX327.obj: offset, rotation,
     hide dataref. Plugin picking switches itself off for a slot that X-Plane
-    can already pick natively (the slot IS the cockpit object, or the host
-    cockpit object already carries the unit's click regions), so nothing ever
-    fires twice.
+    can already pick natively (the slot is ticked clickable, the slot IS the
+    cockpit object, or the host cockpit object already carries the unit's
+    click regions), so nothing ever fires twice.
   * Every frame the manipulator groups (one for the GTX: all its click batches sit in one
     ANIM block of GTX327.obj) are projected with
     the 3D-cockpit camera; one small, invisible, undecorated window is laid
@@ -836,6 +838,10 @@ function P.load(obj_path, acf_path)
         }
         if (flags % 4096) >= 2048 then
             s.on, s.why = false, "slot is the cockpit object (native clicks)"
+        elseif (flags % 32768) >= 16384 then
+            -- Plane Maker's "clickable" box (bit 14, X-Plane 12.4.4): X-Plane
+            -- picks this object's manipulators itself, in any mode
+            s.on, s.why = false, "slot is ticked clickable in Plane Maker (native clicks)"
         elseif injected and config.pick_mode ~= 2 then
             s.on, s.why = false, "cockpit object already has the unit's click regions"
         end

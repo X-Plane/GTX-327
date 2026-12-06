@@ -220,12 +220,14 @@ aircraft_type = under_15500_lb
 
 [Clicks]
 # Not Garmin options. Mouse clicks on the 3D unit (3D/GTX327.obj).
-# X-Plane only clicks manipulators in the aircraft's own cockpit object, so the
-# plugin picks the keys itself:
+# Tick "clickable" for GTX327.obj in Plane Maker (Standard > Objects) and
+# X-Plane clicks the keys itself; the plugin then stays out of the way, in any
+# mode. For a slot that is not ticked the plugin picks the keys itself:
 #   auto   = pick, unless the aircraft's cockpit object already has GTX click
 #            regions (any laminar/gtx327 command); then X-Plane clicks them
-#   plugin = always pick
-#   off    = no 3D clicks (popup and joystick bindings still work)
+#   plugin = always pick (still not on a slot ticked clickable)
+#   off    = the plugin never picks (X-Plane's own clicks on a slot ticked
+#            clickable, the popup and joystick bindings still work)
 clicks = auto
 # on = log the click windows, a self-test and every hit to Log.txt.
 click_debug = off
