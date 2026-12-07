@@ -84,6 +84,8 @@ need something it does not do, please open an [Issue](../../issues).
   (`gtx327_pick.lua`) clicks them, and it steps aside when the box is ticked, so nothing fires twice.
 - The GTX 327 takes over X-Plane's `sim/transponder/*` commands and its transponder code and mode.
 - The key legends glow warm white, from the same dimmer and ambient light as the screen.
+- The 3D keys ease down and spring back (`gtx327_motion.lua`): a quick tap still shows a full press,
+  and a held key stays down.
 
 Behaviour follows Garmin's GTX 327 *Pilot's Guide* 190-00187-00 Rev D and *Installation Manual*
 190-00187-02 Rev N.
@@ -96,6 +98,7 @@ scripts/custom_device_GTX327/
   gtx327_setup.lua           configuration mode and gtx327_config.ini
   gtx327_raster.lua          LCD font data (generated)
   gtx327_pick.lua            3D key clicks
+  gtx327_motion.lua          3D key travel (eased)
   gtx327_config.ini          the installation settings, documented line by line
   xpndr_GTX327_2d*.png       the pop-up's face
   3D/                        GTX327.obj (unit and keys), GTX327_screen.obj (display) and textures
@@ -103,7 +106,7 @@ GTX327_Manual.pdf            the manual
 docs/gallery/                the pictures above
 ```
 
-Version 19 (`Log.txt` shows `[GTX327] OK version 19`).
+Version 20 (`Log.txt` shows `[GTX327] OK version 20`).
 
 ## Credits
 
