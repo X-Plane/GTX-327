@@ -3817,14 +3817,14 @@ IDX	3001
 	ATTR_light_level	0	1	laminar/gtx327/key_light
 	TRIS	0 492
 	ANIM_begin
-		ANIM_trans_begin	CMND=laminar/gtx327_8
+		ANIM_trans_begin	laminar/gtx327/key_anim[14]
 		ANIM_trans_key	0	0	0	0
 		ANIM_trans_key	1	0.000000000	0.000001034	-0.001252842
 		ANIM_trans_end
 		TRIS	492 300
 	ANIM_end
 	ANIM_begin
-		ANIM_trans_begin	CMND=laminar/gtx327_9
+		ANIM_trans_begin	laminar/gtx327/key_anim[15]
 		ANIM_trans_key	0	0	0	0
 		ANIM_trans_key	1	0.000000000	0.000001034	-0.001252842
 		ANIM_trans_end
@@ -3833,7 +3833,7 @@ IDX	3001
 		ANIM_begin
 		ANIM_trans	-0.005494705	-0.378619012	1.065381100	-0.005494705	-0.378619012	1.065381100
 		ANIM_rotate	1	0	0	39.116677733	39.116677733
-		ANIM_trans_begin	CMND=sim/transponder/transponder_ident
+		ANIM_trans_begin	laminar/gtx327/key_anim[0]
 		ANIM_trans_key	0	-0.077364242	-0.372327227	-1.065323945
 		ANIM_trans_key	1	-0.077364242	-0.373105412	-1.066296699
 		ANIM_trans_end
@@ -3842,7 +3842,7 @@ IDX	3001
 		ANIM_begin
 		ANIM_trans	-0.005494705	-0.378619012	1.065381100	-0.005494705	-0.378619012	1.065381100
 		ANIM_rotate	1	0	0	39.116677733	39.116677733
-		ANIM_trans_begin	CMND=sim/transponder/transponder_on
+		ANIM_trans_begin	laminar/gtx327/key_anim[2]
 		ANIM_trans_key	0	-0.058008595	-0.369180177	-1.067040541
 		ANIM_trans_key	1	-0.058008595	-0.369969783	-1.068001840
 		ANIM_trans_end
@@ -3851,7 +3851,7 @@ IDX	3001
 		ANIM_begin
 		ANIM_trans	-0.005494705	-0.378619012	1.065381100	-0.005494705	-0.378619012	1.065381100
 		ANIM_rotate	1	0	0	39.116677733	39.116677733
-		ANIM_trans_begin	CMND=sim/transponder/transponder_standby
+		ANIM_trans_begin	laminar/gtx327/key_anim[3]
 		ANIM_trans_key	0	-0.065487176	-0.379616990	-1.058549168
 		ANIM_trans_key	1	-0.065487176	-0.380395175	-1.059510467
 		ANIM_trans_end
@@ -3860,7 +3860,7 @@ IDX	3001
 		ANIM_begin
 		ANIM_trans	-0.005494705	-0.378619012	1.065381100	-0.005494705	-0.378619012	1.065381100
 		ANIM_rotate	1	0	0	39.116677733	39.116677733
-		ANIM_trans_begin	CMND=sim/transponder/transponder_off
+		ANIM_trans_begin	laminar/gtx327/key_anim[5]
 		ANIM_trans_key	0	-0.050390007	-0.379719996	-1.058480482
 		ANIM_trans_key	1	-0.050390007	-0.380498182	-1.059441769
 		ANIM_trans_end
@@ -3869,7 +3869,7 @@ IDX	3001
 		ANIM_begin
 		ANIM_trans	-0.005494705	-0.378619012	1.065381100	-0.005494705	-0.378619012	1.065381100
 		ANIM_rotate	1	0	0	39.116677733	39.116677733
-		ANIM_trans_begin	CMND=sim/transponder/transponder_alt
+		ANIM_trans_begin	laminar/gtx327/key_anim[4]
 		ANIM_trans_key	0	-0.057868592	-0.375142426	-1.060734987
 		ANIM_trans_key	1	-0.057868592	-0.375932066	-1.061696217
 		ANIM_trans_end
@@ -3878,7 +3878,7 @@ IDX	3001
 		ANIM_begin
 		ANIM_trans	-0.005494705	-0.378619012	1.065381100	-0.005494705	-0.378619012	1.065381100
 		ANIM_rotate	1	0	0	39.116677733	39.116677733
-		ANIM_trans_begin	CMND=sim/transponder/transponder_digit_0
+		ANIM_trans_begin	laminar/gtx327/key_anim[6]
 		ANIM_trans_key	0	-0.077364242	-0.390809146	-1.048673107
 		ANIM_trans_key	1	-0.077364242	-0.391598763	-1.049645792
 		ANIM_trans_end
@@ -3887,7 +3887,7 @@ IDX	3001
 		ANIM_begin
 		ANIM_trans	-0.005494705	-0.378619012	1.065381100	-0.005494705	-0.378619012	1.065381100
 		ANIM_rotate	1	0	0	39.116677733	39.116677733
-		ANIM_trans_begin	CMND=sim/transponder/transponder_digit_1
+		ANIM_trans_begin	laminar/gtx327/key_anim[7]
 		ANIM_trans_key	0	-0.061800388	-0.390809146	-1.048673107
 		ANIM_trans_key	1	-0.061800388	-0.391598763	-1.049645792
 		ANIM_trans_end
@@ -3896,7 +3896,7 @@ IDX	3001
 		ANIM_begin
 		ANIM_trans	-0.005494705	-0.378619012	1.065381100	-0.005494705	-0.378619012	1.065381100
 		ANIM_rotate	1	0	0	39.116677733	39.116677733
-		ANIM_trans_begin	CMND=sim/transponder/transponder_digit_2
+		ANIM_trans_begin	laminar/gtx327/key_anim[8]
 		ANIM_trans_key	0	-0.046178201	-0.390809146	-1.048673107
 		ANIM_trans_key	1	-0.046178201	-0.391598763	-1.049645792
 		ANIM_trans_end
@@ -3905,7 +3905,7 @@ IDX	3001
 		ANIM_begin
 		ANIM_trans	-0.005494705	-0.378619012	1.065381100	-0.005494705	-0.378619012	1.065381100
 		ANIM_rotate	1	0	0	39.116677733	39.116677733
-		ANIM_trans_begin	CMND=sim/transponder/transponder_digit_3
+		ANIM_trans_begin	laminar/gtx327/key_anim[9]
 		ANIM_trans_key	0	-0.030602684	-0.390809146	-1.048673107
 		ANIM_trans_key	1	-0.030602684	-0.391598763	-1.049645792
 		ANIM_trans_end
@@ -3914,7 +3914,7 @@ IDX	3001
 		ANIM_begin
 		ANIM_trans	-0.005494705	-0.378619012	1.065381100	-0.005494705	-0.378619012	1.065381100
 		ANIM_rotate	1	0	0	39.116677733	39.116677733
-		ANIM_trans_begin	CMND=sim/transponder/transponder_digit_4
+		ANIM_trans_begin	laminar/gtx327/key_anim[10]
 		ANIM_trans_key	0	-0.015167171	-0.390809146	-1.048673107
 		ANIM_trans_key	1	-0.015167171	-0.391598763	-1.049645792
 		ANIM_trans_end
@@ -3923,7 +3923,7 @@ IDX	3001
 		ANIM_begin
 		ANIM_trans	-0.005494705	-0.378619012	1.065381100	-0.005494705	-0.378619012	1.065381100
 		ANIM_rotate	1	0	0	39.116677733	39.116677733
-		ANIM_trans_begin	CMND=sim/transponder/transponder_digit_5
+		ANIM_trans_begin	laminar/gtx327/key_anim[11]
 		ANIM_trans_key	0	0.004083469	-0.390809146	-1.048673107
 		ANIM_trans_key	1	0.004083469	-0.391598763	-1.049645792
 		ANIM_trans_end
@@ -3932,7 +3932,7 @@ IDX	3001
 		ANIM_begin
 		ANIM_trans	-0.005494705	-0.378619012	1.065381100	-0.005494705	-0.378619012	1.065381100
 		ANIM_rotate	1	0	0	39.116677733	39.116677733
-		ANIM_trans_begin	CMND=sim/transponder/transponder_digit_6
+		ANIM_trans_begin	laminar/gtx327/key_anim[12]
 		ANIM_trans_key	0	0.019822326	-0.390809146	-1.048673107
 		ANIM_trans_key	1	0.019822326	-0.391598763	-1.049645792
 		ANIM_trans_end
@@ -3941,7 +3941,7 @@ IDX	3001
 		ANIM_begin
 		ANIM_trans	-0.005494705	-0.378619012	1.065381100	-0.005494705	-0.378619012	1.065381100
 		ANIM_rotate	1	0	0	39.116677733	39.116677733
-		ANIM_trans_begin	CMND=sim/transponder/transponder_digit_7
+		ANIM_trans_begin	laminar/gtx327/key_anim[13]
 		ANIM_trans_key	0	0.035572849	-0.390809146	-1.048673107
 		ANIM_trans_key	1	0.035572849	-0.391598763	-1.049645792
 		ANIM_trans_end
@@ -3950,7 +3950,7 @@ IDX	3001
 		ANIM_begin
 		ANIM_trans	-0.005494705	-0.378619012	1.065381100	-0.005494705	-0.378619012	1.065381100
 		ANIM_rotate	1	0	0	39.116677733	39.116677733
-		ANIM_trans_begin	CMND=laminar/gtx327_func
+		ANIM_trans_begin	laminar/gtx327/key_anim[16]
 		ANIM_trans_key	0	0.062465409	-0.372270030	-1.065369720
 		ANIM_trans_key	1	0.062465409	-0.373048215	-1.066342475
 		ANIM_trans_end
@@ -3959,7 +3959,7 @@ IDX	3001
 		ANIM_begin
 		ANIM_trans	-0.005494705	-0.378619012	1.065381100	-0.005494705	-0.378619012	1.065381100
 		ANIM_rotate	1	0	0	39.116677733	39.116677733
-		ANIM_trans_begin	CMND=laminar/gtx327_clr
+		ANIM_trans_begin	laminar/gtx327/key_anim[19]
 		ANIM_trans_key	0	0.077270901	-0.380715604	-1.058503393
 		ANIM_trans_key	1	0.077270901	-0.381493789	-1.059476158
 		ANIM_trans_end
@@ -3968,7 +3968,7 @@ IDX	3001
 		ANIM_begin
 		ANIM_trans	-0.005494705	-0.378619012	1.065381100	-0.005494705	-0.378619012	1.065381100
 		ANIM_rotate	1	0	0	39.116677733	39.116677733
-		ANIM_trans_begin	CMND=laminar/gtx327_startstop
+		ANIM_trans_begin	laminar/gtx327/key_anim[18]
 		ANIM_trans_key	0	0.062465409	-0.380566833	-1.058629241
 		ANIM_trans_key	1	0.062465409	-0.381367906	-1.059579153
 		ANIM_trans_end
@@ -3977,7 +3977,7 @@ IDX	3001
 		ANIM_begin
 		ANIM_trans	-0.005494705	-0.378619012	1.065381100	-0.005494705	-0.378619012	1.065381100
 		ANIM_rotate	1	0	0	39.116677733	39.116677733
-		ANIM_trans_begin	CMND=sim/transponder/transponder_vfr
+		ANIM_trans_begin	laminar/gtx327/key_anim[1]
 		ANIM_trans_key	0	-0.077364242	-0.380486749	-1.058686472
 		ANIM_trans_key	1	-0.077364242	-0.381345019	-1.059590540
 		ANIM_trans_end
@@ -3986,7 +3986,7 @@ IDX	3001
 		ANIM_begin
 		ANIM_trans	-0.005494705	-0.378619012	1.065381100	-0.005494705	-0.378619012	1.065381100
 		ANIM_rotate	1	0	0	39.116677733	39.116677733
-		ANIM_trans_begin	CMND=sim/transponder/transponder_CLR
+		ANIM_trans_begin	laminar/gtx327/key_anim[17]
 		ANIM_trans_key	0	0.077270901	-0.372270030	-1.065369720
 		ANIM_trans_key	1	0.077270901	-0.373093979	-1.066308166
 		ANIM_trans_end
