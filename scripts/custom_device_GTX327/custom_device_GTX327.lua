@@ -6,8 +6,8 @@
 -- 3D model: Massimo Durando.
 --
 -- xLua callback budget (XLua before 2.0.0-r1 only; r1 has none): ~500 per aircraft, shared by every script, counted per
--- registration (measured with earlier xLua instruments). The core uses 30: the installed
--- and key_light datarefs 2, the 21 key and popup commands 21, the screen device 2 (draw and
+-- registration (measured with earlier xLua instruments). The core uses 31: the installed,
+-- key_light and key_anim datarefs 3, the 21 key and popup commands 21, the screen device 2 (draw and
 -- brightness), the flight loop 1 and the click window 4; the popup adds 5 each
 -- time it opens (it is destroyed on close). Compatibility aliases and the state datarefs
 -- ([Budget] in gtx327_config.ini), the debug commands (debug_mode), and the 12 handlers that keep X-Plane's code
@@ -23,7 +23,7 @@ require("XPLMPlanes")
 require("XPLMProcessing")
 require("XPLMUtilities")
 
-local BASELINE_VERSION = 19
+local BASELINE_VERSION = 20
 local RASTER_PIPELINE_REVISION = 13
 
 local POWER_OFF = 0
@@ -224,6 +224,11 @@ local s_device_popup = nil
 local s_flight_loop = nil
 
 local s_button_commands = {}
+-- The 3D keys' travel (gtx327_motion.lua, the shared eased feel of 12-07):
+-- per key (BUTTONS order) whether a command holds it, its motion, and what
+-- laminar/gtx327/key_anim[i] shows the OBJ (0 up .. 1 down). One table: the
+-- main chunk is close to Lua 5.1's 200 locals.
+local s_keys = { motion = nil, down = {}, press = {}, anim = {} }
 -- popup bezel callbacks (click, cursor), assigned with the key handling below
 local s_bezel_cb = {}
 local s_diag_read = {}
@@ -2145,6 +2150,34 @@ local function reg_int(name, getter, stage, float)
     s_reg.datarefs[#s_reg.datarefs + 1] = { handle = handle, id = id, stage = stage }
 end
 
+-- A read-only float array (key_anim, read by the OBJ): get(i) is element i,
+-- counted from 0. Without a buffer X-Plane asks for the size. Kept on s_keys,
+-- its only user (the main chunk's locals are near Lua 5.1's limit).
+do
+local function dr_get_vf(ref, out, offset, max)
+    local entry = s_reg.entries[ref]
+    if entry == nil then return 0 end
+    if out == nil then return entry.size end
+    offset = offset or 0
+    local count = math.min(max or entry.size, entry.size - offset)
+    for i = 1, count do out[i] = entry.get(offset + i - 1) end
+    return math.max(0, count)
+end
+
+function s_keys.reg_float_array(name, size, get, stage)
+    s_reg.next_id = s_reg.next_id + 1
+    local id = s_reg.next_id
+    s_reg.entries[id] = { size = size, get = get }
+    local ok, handle = pcall(XPLMRegisterDataAccessor, name, XPLMDataTypeID.xplmType_FloatArray, false,
+        nil, nil, nil, nil, nil, nil, nil, nil, dr_get_vf, nil, nil, nil, id, id)
+    if not ok or handle == nil then
+        s_reg.entries[id] = nil
+        error("dataref " .. name .. ": " .. tostring(handle), 0)
+    end
+    s_reg.datarefs[#s_reg.datarefs + 1] = { handle = handle, id = id, stage = stage }
+end
+end
+
 local function reg_cmd(command, handler, stage)
     s_reg.next_id = s_reg.next_id + 1
     local id = s_reg.next_id
@@ -2959,6 +2992,40 @@ s_bezel_cb.click = function(x, y, status, refcon)
     return true
 end
 
+-- All keys up, with no motion (start, Disable: a key held then gets no End).
+function s_keys.reset()
+    for index = 1, #BUTTONS do
+        s_keys.down[index] = false
+        s_keys.press[index] = s_keys.motion ~= nil and s_keys.motion.press() or nil
+        s_keys.anim[index] = 0.0
+    end
+    s_keys.last = nil
+end
+
+-- A key's command began or ended (from any source: 3D click, popup, binding).
+function s_keys.input(index, down)
+    s_keys.down[index] = down
+    -- a press and release inside one frame (keyboard, Web API) still shows in full
+    if down and s_keys.press[index] ~= nil then s_keys.press[index]:hit() end
+end
+
+-- Each frame: real seconds since the last one (the elapsed-time clock, which
+-- also runs while the sim is paused or time is sped up), so the travel looks
+-- the same at any frame rate. Without gtx327_motion.lua a key just jumps (0 or 1).
+function s_keys.update()
+    local now = now_seconds()
+    local dt = math.max(0.0, now - (s_keys.last or now))
+    s_keys.last = now
+    for index = 1, #BUTTONS do
+        local press = s_keys.press[index]
+        if press ~= nil then
+            s_keys.anim[index] = press:update(dt, s_keys.down[index])
+        else
+            s_keys.anim[index] = s_keys.down[index] and 1.0 or 0.0
+        end
+    end
+end
+
 -- Core: the 20 keys (the OBJ's primary commands) and popup_toggle, plus the
 -- aircraft clock's commands when sim_timer_commands hands them over.
 local function create_commands()
@@ -2986,6 +3053,12 @@ local function create_commands()
             -- No screen device: Enable failed or has not run. The unit is not
             -- there, so X-Plane (and a stock transponder) keeps the command.
             if s_device_3d == nil then return true end
+            -- the 3D key moves whatever the unit does with the press
+            if phase == XPLMCommandPhase.xplm_CommandBegin then
+                s_keys.input(button_index, true)
+            elseif phase == XPLMCommandPhase.xplm_CommandEnd then
+                s_keys.input(button_index, false)
+            end
             if phase == XPLMCommandPhase.xplm_CommandBegin then
                 s_unit.pressed_button_identifier = button_index
                 s_unit.last_touch_identifier = button_index
@@ -3128,6 +3201,14 @@ local function flight_loop_cb(elapsed_since_last_call, elapsed_since_last_loop, 
     s_heartbeat = s_heartbeat + 1
     update_render_state()
     update_popup_lifecycle()
+    -- the key travel on its own: a fault there costs only the easing
+    local ok_keys, keys_err = pcall(s_keys.update)
+    if not ok_keys then
+        log("BUG 3D key easing stopped (" .. tostring(keys_err) .. "); the keys now jump. Report on GitHub with Log.txt.")
+        -- a key held now stays held: only the easing goes
+        s_keys.motion = nil
+        for index = 1, #BUTTONS do s_keys.press[index] = nil end
+    end
     if s_pick ~= nil then
         local ok, err = pcall(s_pick.update)
         if not ok then
@@ -3213,6 +3294,7 @@ local function teardown_enable()
     s_unit.pressed_button_identifier = 0
     s_unit.last_touch_identifier = 0
     s_unit.ident_passed = false
+    s_keys.reset()
     -- key_light outlives Enable (stage "start"): no flight loop, no lamps
     s_render.bezel_lit_alpha = 0.0
     -- the pilot's levels, code, mode and ACCUMULATE flight time, if they
@@ -3236,6 +3318,7 @@ local function teardown_all()
     s_pick = nil
     s_setup = nil
     s_raster = nil
+    s_keys.motion = nil
     s_lcd_foreground = nil
     s_lcd_background = nil
     s_clear_black = nil
@@ -3318,9 +3401,22 @@ local function start()
             .. " Report on GitHub with Log.txt.")
     end
 
+    -- The 3D keys' eased travel (gtx327_motion.lua, the same file in every
+    -- Laminar device). Without it the keys still move, just without easing.
+    local motion_error = nil
+    s_keys.motion, motion_error = load_module("gtx327_motion.lua")
+    if s_keys.motion ~= nil and type(s_keys.motion.press) ~= "function" then
+        s_keys.motion, motion_error = nil, "no Motion.press"
+    end
+    if s_keys.motion == nil then
+        log("INSTALL gtx327_motion.lua missing or damaged (" .. tostring(motion_error) .. "); the 3D keys move without easing. Local fix: reinstall the package folder.")
+    end
+    s_keys.reset()
+
     -- Core registrations last, so a refusal leaves nothing else to undo.
     reg_int(DREF_PREFIX .. "installed", s_diag_read.installed, "start")
     reg_int(DREF_PREFIX .. "key_light", s_diag_read.key_light, "start", true)
+    s_keys.reg_float_array(DREF_PREFIX .. "key_anim", #BUTTONS, function(i) return s_keys.anim[i + 1] or 0.0 end, "start")
     create_commands()
 end
 
