@@ -106,7 +106,7 @@ GTX327_Manual.pdf            the manual
 docs/gallery/                the pictures above
 ```
 
-Version 20 (`Log.txt` shows `[GTX327] OK version 20`).
+Version 21 (`Log.txt` shows `[GTX327] OK version 21`).
 
 ## Credits
 
