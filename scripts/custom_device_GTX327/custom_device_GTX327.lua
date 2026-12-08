@@ -23,7 +23,7 @@ require("XPLMPlanes")
 require("XPLMProcessing")
 require("XPLMUtilities")
 
-local BASELINE_VERSION = 20
+local BASELINE_VERSION = 21
 local RASTER_PIPELINE_REVISION = 13
 
 local POWER_OFF = 0
