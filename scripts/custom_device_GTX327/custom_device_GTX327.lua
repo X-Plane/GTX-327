@@ -23,7 +23,7 @@ require("XPLMPlanes")
 require("XPLMProcessing")
 require("XPLMUtilities")
 
-local BASELINE_VERSION = 21
+local BASELINE_VERSION = 22
 local RASTER_PIPELINE_REVISION = 13
 
 local POWER_OFF = 0
@@ -68,8 +68,9 @@ local DEVICE_ID_POPUP = "XPNDR_GTX327_popup"
 local DREF_PREFIX = "laminar/gtx327/"
 
 -- The popup bezel is a straight-on render of the 3D model (3D/GTX327.obj) at
--- the screen device's scale (4.29 x 4.34 px per mm), so the popup has the 3D
--- unit's proportions. The images are four times this size for a sharper enlarged
+-- the screen device's scale (4.29 x 4.34 px per mm). It was rendered from the
+-- C172-stack-size model (to v21); since v22 the 3D model is true size (159 x 42 mm),
+-- so the popup is about 2 % wider in proportion. The images are four times this size for a sharper enlarged
 -- popup; BUTTONS below are the model's own click boxes on the same scale.
 local BEZEL_W = 760
 local BEZEL_H = 197

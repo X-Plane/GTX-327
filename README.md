@@ -69,7 +69,9 @@ Tested on Windows only; macOS and Linux were checked by reading the code.
 
 **Before you ship your aircraft**
 - Make sure the folder has no `gtx327_pilot.ini`. That is the pilot's memory, written at run time.
-- The model is about 8.6 % wider than the real unit, to fit the Laminar C172 radio stack.
+- The model is true to size: 159 x 42 mm, like the real GTX 327. Up to version 21 it was about 8.6 % wider,
+  to fit the Laminar C172 radio stack (itself larger than the real units). If your panel was cut for that
+  size, check the fit.
 - The pop-up and the screen are not meant for full screen, a second monitor or home-cockpit hardware.
 
 **Ready to use.** Everything an aircraft needs is set in `gtx327_config.ini`; you should not need to
@@ -106,7 +108,7 @@ GTX327_Manual.pdf            the manual
 docs/gallery/                the pictures above
 ```
 
-Version 21 (`Log.txt` shows `[GTX327] OK version 21`).
+Version 22 (`Log.txt` shows `[GTX327] OK version 22`).
 
 ## Credits
 
