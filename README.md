@@ -75,7 +75,7 @@ Tested on Windows only; macOS and Linux were checked by reading the code.
 - The pop-up and the screen are not meant for full screen, a second monitor or home-cockpit hardware.
 
 **Ready to use.** Everything an aircraft needs is set in `gtx327_config.ini`; you should not need to
-touch the scripts or the art. The MIT license still lets you. If something does not work, or you
+touch the scripts or the art. The license still lets you, for use in X-Plane. If something does not work, or you
 need something it does not do, please open an [Issue](../../issues).
 
 ## Under the hood
@@ -121,5 +121,7 @@ with or endorsed by Garmin.
 
 ## License
 
-MIT; see [LICENSE](LICENSE). The 3D model and textures are by Massimo Durando and are released
-under the same MIT license.
+X-Plane Add-on License, version 1.0; see [LICENSE](LICENSE). You may use, change and share the
+package, and include it in X-Plane add-ons, free or paid. It may be used only in X-Plane, not in any
+other simulator, game or application. The 3D model and textures are by Massimo Durando and are
+released under the same license.
