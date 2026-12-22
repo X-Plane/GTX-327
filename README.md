@@ -113,11 +113,12 @@ Version 22 (`Log.txt` shows `[GTX327] OK version 22`).
 ## Credits
 
 GTX 327 for X-Plane, by Tiezheng Eric Xu for Laminar Research. 3D model and textures by Massimo
-Durando. LCD fonts from [Avionic Fontbook](https://github.com/erix174/Avionic-Fontbook) by erix174.
+Durando. LCD fonts from [Avionic Fontbook](https://github.com/erix174/Avionic-Fontbook) by erix174
+(MIT license in that repository).
 Behaviour per Garmin's manuals listed above; the manuals are not included.
 
-Garmin and GTX are trademarks of Garmin Ltd. or its subsidiaries. This project is not affiliated
-with or endorsed by Garmin.
+Garmin and GTX are trademarks of Garmin Ltd. or its subsidiaries; this package's license grants no
+rights to them. This project is not affiliated with or endorsed by Garmin.
 
 ## License
 
