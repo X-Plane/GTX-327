@@ -85,6 +85,8 @@ need something it does not do, please open an [Issue](../../issues).
 - With **clickable** ticked, X-Plane clicks the 3D keys itself. Without it, a ray test of our own
   (`gtx327_pick.lua`) clicks them, and it steps aside when the box is ticked, so nothing fires twice.
 - The GTX 327 takes over X-Plane's `sim/transponder/*` commands and its transponder code and mode.
+- X-Plane has one transponder. If another Laminar transponder it knows is operating in the same aircraft, a
+  GTX 327 that is off, starting or in configuration mode leaves the mode and IDENT to it.
 - The key legends glow warm white, from the same dimmer and ambient light as the screen.
 - The 3D keys ease down and spring back (`gtx327_motion.lua`): a quick tap still shows a full press,
   and a held key stays down.
@@ -108,7 +110,7 @@ GTX327_Manual.pdf            the manual
 docs/gallery/                the pictures above
 ```
 
-Version 22 (`Log.txt` shows `[GTX327] OK version 22`).
+Version 23 (`Log.txt` shows `[GTX327] OK version 23`).
 
 ## Credits
 

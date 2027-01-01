@@ -6,8 +6,8 @@
 -- 3D model: Massimo Durando.
 --
 -- xLua callback budget (XLua before 2.0.0-r1 only; r1 has none): ~500 per aircraft, shared by every script, counted per
--- registration (measured with earlier xLua instruments). The core uses 31: the installed,
--- key_light and key_anim datarefs 3, the 21 key and popup commands 21, the screen device 2 (draw and
+-- registration (measured with earlier xLua instruments). The core uses 32: the installed,
+-- operating, key_light and key_anim datarefs 4, the 21 key and popup commands 21, the screen device 2 (draw and
 -- brightness), the flight loop 1 and the click window 4; the popup adds 5 each
 -- time it opens (it is destroyed on close). Compatibility aliases and the state datarefs
 -- ([Budget] in gtx327_config.ini), the debug commands (debug_mode), and the 12 handlers that keep X-Plane's code
@@ -23,7 +23,7 @@ require("XPLMPlanes")
 require("XPLMProcessing")
 require("XPLMUtilities")
 
-local BASELINE_VERSION = 22
+local BASELINE_VERSION = 23
 local RASTER_PIPELINE_REVISION = 13
 
 local POWER_OFF = 0
@@ -272,6 +272,11 @@ local s_dr = {
     paused = nil,
     replay = nil
 }
+
+-- Other transponders in this aircraft. X-Plane has one transponder, shared by
+-- all of them; each Laminar transponder publishes laminar/<unit>/operating
+-- (1 = on and past its self test). names: the units to look for.
+s_dr.others = { names = { "laminar/gtx345/operating" }, handles = {}, looked_at = nil }
 
 -- One immutable-per-frame snapshot feeds both the cockpit and popup draw paths.
 local s_render = {
@@ -758,6 +763,21 @@ local function cancel_code_entry(reason)
     s_unit.entry_cursor_slot = nil
 end
 
+-- True while another transponder in the aircraft operates. This unit then leaves
+-- the mode to it, and lets IDENT through, unless it operates itself. The scripts
+-- load in any order, so a unit not found yet is looked for once a second.
+function s_dr.others.operating()
+    local now = now_seconds()
+    local look = s_dr.others.looked_at == nil or now - s_dr.others.looked_at >= 1.0
+    if look then s_dr.others.looked_at = now end
+    local found = false
+    for index, name in ipairs(s_dr.others.names) do
+        if look and s_dr.others.handles[index] == nil then s_dr.others.handles[index] = XPLMFindDataRef(name) end
+        if get_int(s_dr.others.handles[index], 0) == 1 then found = true end
+    end
+    return found
+end
+
 local function write_active_code(code)
     if not is_valid_squawk(code) then return false end
     s_unit.active_code = math.floor(code)
@@ -1097,7 +1117,7 @@ local function power_off(reason)
     -- a FUNC release that never arrived must not start configuration mode
     s_unit.func_held = false
     s_unit.power_state = POWER_OFF
-    set_int(s_dr.transponder_mode, 0)
+    if not s_dr.others.operating() then set_int(s_dr.transponder_mode, 0) end
 end
 
 local function begin_shutdown_hold()
@@ -1160,8 +1180,9 @@ local function begin_power_on(mode, reason, config)
     s_unit.night_mode = false
     s_unit.theme_blend = 0.0
     s_unit.theme_last_update_time = s_unit.self_test_started_at
-    -- The unit must not reply while the self-test page is visible.
-    set_int(s_dr.transponder_mode, 1)
+    -- The unit must not reply while the self-test page is visible (another
+    -- transponder that operates may).
+    if not s_dr.others.operating() then set_int(s_dr.transponder_mode, 1) end
 end
 
 local XPLANE_FAILURE_ACTIVE = 6
@@ -1620,9 +1641,13 @@ local function update_unit_state()
 
     -- The unit owns the simulator mode. X-Plane commands this unit does not
     -- intercept (mode up/down, TEST, GND, TA/RA) and raw dataref writes must not
-    -- leave the simulator replying while the display says otherwise.
+    -- leave the simulator replying while the display says otherwise. Off,
+    -- starting or in configuration mode it leaves the mode to another
+    -- transponder that operates: writing it back would fight that unit.
     local native_mode = get_int(s_dr.transponder_mode, -1)
-    if s_unit.power_state == POWER_OFF then
+    if s_unit.power_state ~= POWER_OPERATING and s_dr.others.operating() then
+        -- the other unit's mode stands
+    elseif s_unit.power_state == POWER_OFF then
         if native_mode ~= 0 then set_int(s_dr.transponder_mode, 0) end
     elseif s_unit.power_state == POWER_SELF_TEST or s_unit.power_state == POWER_CONFIG then
         if native_mode ~= 1 then set_int(s_dr.transponder_mode, 1) end
@@ -1847,6 +1872,12 @@ end
 -- GTX replaces (the stock unit comes back if this script is not running).
 s_diag_read.installed = function(refcon)
     return s_xlua_loaded
+end
+
+-- 1 while the unit is on and past its self test: the other transponders in
+-- the aircraft read it (see s_dr.others).
+s_diag_read.operating = function(refcon)
+    return s_xlua_loaded == 1 and s_unit.power_state == POWER_OPERATING and 1 or 0
 end
 
 s_diag_read.debug_mode = function(refcon)
@@ -3067,7 +3098,8 @@ local function create_commands()
                 -- its End, or neither (the unit can power off in between)
                 -- (not while OFF is held: the unit ignores the other keys then)
                 if passthrough then
-                    s_unit.ident_passed = s_unit.power_state == POWER_OPERATING and not s_unit.off_hold_active
+                    s_unit.ident_passed = (s_unit.power_state == POWER_OPERATING and not s_unit.off_hold_active)
+                        or s_dr.others.operating()
                 end
             end
             bezel_command_cb(command, phase, button_name)
@@ -3078,7 +3110,9 @@ local function create_commands()
                 if s_unit.popup_key == button_index then s_unit.popup_key = nil end
             end
             -- Only IDENT passes through, and only from an operating unit:
-            -- an OFF or self-testing transponder sends no SPI pulse.
+            -- an OFF or self-testing transponder sends no SPI pulse. While
+            -- another transponder operates it always passes: it may be that
+            -- unit's IDENT key.
             return passthrough and s_unit.ident_passed
         end, "start")
     end
@@ -3416,6 +3450,7 @@ local function start()
 
     -- Core registrations last, so a refusal leaves nothing else to undo.
     reg_int(DREF_PREFIX .. "installed", s_diag_read.installed, "start")
+    reg_int(DREF_PREFIX .. "operating", s_diag_read.operating, "start")
     reg_int(DREF_PREFIX .. "key_light", s_diag_read.key_light, "start", true)
     s_keys.reg_float_array(DREF_PREFIX .. "key_anim", #BUTTONS, function(i) return s_keys.anim[i + 1] or 0.0 end, "start")
     create_commands()
